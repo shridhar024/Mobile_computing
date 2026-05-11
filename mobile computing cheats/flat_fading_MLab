@@ -1,0 +1,67 @@
+% SIMPLE FLAT FADING MATLAB CODE
+
+clc;
+clear;
+close all;
+
+% INPUTS
+N = 1000;
+fm = 50;
+sigma = 1;
+
+% RANDOM SIGNAL
+x = randn(1,N);
+y = randn(1,N);
+
+% RAYLEIGH FLAT FADING SIGNAL
+r = sqrt(x.^2 + y.^2);
+
+% TIME
+t = 1:N;
+
+% THRESHOLD VALUES
+R = 0:0.1:4;
+
+% OUTAGE PROBABILITY
+P = 1 - exp(-(R.^2)/(2*sigma^2));
+
+% LCR
+rho = R/sigma;
+LCR = sqrt(2*pi)*fm.*rho.*exp(-(rho.^2));
+
+% AFD
+AFD = P./(LCR + 0.01);
+
+% PLOT 1
+figure;
+
+subplot(2,2,1)
+plot(t,r)
+title('Flat Fading Signal')
+xlabel('Time')
+ylabel('Amplitude')
+grid on
+
+% PLOT 2
+subplot(2,2,2)
+plot(R,LCR)
+title('LCR vs Threshold')
+xlabel('Threshold')
+ylabel('LCR')
+grid on
+
+% PLOT 3
+subplot(2,2,3)
+plot(R,AFD)
+title('AFD vs Threshold')
+xlabel('Threshold')
+ylabel('AFD')
+grid on
+
+% PLOT 4
+subplot(2,2,4)
+plot(R,P)
+title('Outage Probability')
+xlabel('Threshold')
+ylabel('Probability')
+grid on
